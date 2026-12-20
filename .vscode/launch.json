@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PageSmith: launch and debug",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "PageSmith: build",
+      "program": "${workspaceFolder}\\src\\PageSmith.App\\bin\\Debug\\net11.0-windows\\PageSmith.App.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "stopAtEntry": false,
+      "justMyCode": true,
+      "env": {
+        "DOTNET_ROOT": "C:\\Program Files\\dotnet",
+        "PAGESMITH_PYTHON": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+        "PAGESMITH_PADDLE_PYTHON": "${workspaceFolder}\\.venv-paddle\\Scripts\\python.exe",
+        "PAGESMITH_WORKER": "${workspaceFolder}\\worker\\main.py"
+      }
+    },
+    {
+      "name": "PageSmith: debug worker tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unittest",
+      "args": [
+        "discover",
+        "-v",
+        "-s",
+        "worker\\tests",
+        "-t",
+        "worker"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": false,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}\\worker"
+      }
+    }
+  ]
+}

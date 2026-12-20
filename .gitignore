@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.user
+*.suo
+*.zip
+artifacts/

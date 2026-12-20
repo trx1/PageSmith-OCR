@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PageSmith.Core\PageSmith.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\PageSmithOCR-v2.ico</ApplicationIcon>
+  <!-- Author & App Metadata -->
+    <Authors>Chad Urvig</Authors>
+    <Product>PageSmith OCR</Product>
+    <Description>Optical character recognition tool for documents.</Description>
+    <Copyright>Copyright © 2026 Chad Urvig</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\worker\**\*"
+             Exclude="..\..\worker\**\__pycache__\**;..\..\worker\tests\**"
+             Link="worker\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

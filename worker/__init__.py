@@ -1,0 +1,1 @@
+"""PageSmith local OCR worker."""
