@@ -68,6 +68,72 @@
         "Health"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "Publish PageSmith OCR (win-x64)",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "publish",
+        "-c",
+        "Release",
+        "-r",
+        "win-x64",
+        "--self-contained",
+        "false",
+        "-p:PublishSingleFile=true",
+        "-p:UseAppHost=true",
+        "-o",
+        "${workspaceFolder}/publish"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "Package GitHub Release Zip",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Compress-Archive -Path '${workspaceFolder}/publish/*' -DestinationPath '${workspaceFolder}/PageSmithOCR-win-x64.zip' -Force"
+      ],
+      "dependsOn": [
+        "Publish PageSmith OCR (win-x64)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+     {
+      "label": "Build Windows Installer",
+      "type": "process",
+      "command": "C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe",
+      "args": [
+        "${workspaceFolder}/installer.iss"
+      ],
+      "dependsOn": [
+        "Publish PageSmith OCR (win-x64)"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
     }
   ]
 }

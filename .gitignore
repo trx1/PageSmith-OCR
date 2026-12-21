@@ -9,3 +9,4 @@ __pycache__/
 *.suo
 *.zip
 artifacts/
+publish/
